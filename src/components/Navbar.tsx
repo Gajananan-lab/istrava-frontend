@@ -4,6 +4,7 @@ import { IstravaLogo } from './IstravaLogo';
 
 interface NavbarProps {
   onOpenModal: (mode: 'get-started' | 'contact', plan?: string) => void;
+  forceSolid?: boolean;
 }
 
 const HEADER_NAV_ITEMS = [
@@ -14,10 +15,11 @@ const HEADER_NAV_ITEMS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenModal, forceSolid = false }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('home');
+  const showSolidHeader = forceSolid || isScrolled;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -74,7 +76,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        isScrolled
+        showSolidHeader
           ? 'border-b border-[#E5E7EB] bg-white/95 backdrop-blur-md shadow-sm py-1 sm:py-1.5'
           : 'bg-transparent border-b border-transparent py-2 sm:py-2.5'
       }`}
@@ -105,10 +107,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
                   href={item.href}
                   className={`group relative py-1 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 ${
                     isActive
-                      ? isScrolled
+                      ? showSolidHeader
                         ? 'text-[#F5A623] font-semibold'
                         : 'text-[#F5A623] font-semibold'
-                      : isScrolled
+                      : showSolidHeader
                       ? 'text-[#5D6A85] hover:text-[#121E38]'
                       : 'text-white/80 hover:text-white'
                   }`}
@@ -121,7 +123,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
                     className={`absolute inset-x-0 -bottom-1 h-0.5 origin-left transition-transform duration-200 ${
                       isActive
                         ? 'scale-x-100 bg-[#F5A623]'
-                        : isScrolled
+                        : showSolidHeader
                         ? 'scale-x-0 bg-[#F5A623] group-hover:scale-x-100'
                         : 'scale-x-0 bg-white group-hover:scale-x-100'
                     }`}
@@ -131,17 +133,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
             })}
           </nav>
 
-          <button
-            type="button"
-            onClick={() => onOpenModal('get-started')}
+          <a
+            href="#contact"
+            onClick={handleLinkClick}
             className={`cursor-pointer rounded-full px-5 py-2 text-sm font-bold transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 whitespace-nowrap shrink-0 ${
-              isScrolled
+              showSolidHeader
                 ? 'bg-[#233876] text-white hover:bg-[#1A2B5E] focus-visible:outline-[#233876]'
                 : 'bg-[#F5A623] text-[#121E38] hover:bg-[#E59716] focus-visible:outline-[#F5A623]'
             }`}
           >
             ISTEXA
-          </button>
+          </a>
         </div>
 
         {/* Mobile Hamburger Button */}

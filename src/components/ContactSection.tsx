@@ -1,6 +1,26 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (
+        container: HTMLElement,
+        options: {
+          sitekey: string;
+          theme?: 'light' | 'dark' | 'auto';
+          callback?: (token: string) => void;
+          'expired-callback'?: () => void;
+          'error-callback'?: () => void;
+        }
+      ) => string;
+      remove: (widgetId: string) => void;
+    };
+  }
+}
+
+const TURNSTILE_SITE_KEY = '0x4AAAAAAGW7adXd2D0orJz-';
 
 export const ContactSection: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
@@ -14,9 +34,61 @@ export const ContactSection: React.FC = () => {
   const [service, setService] = useState('');
   const [address, setAddress] = useState('');
   const [error, setError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
+  const turnstileWidgetIdRef = useRef<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  useEffect(() => {
+    if (submitted) return;
+
+    let cancelled = false;
+    let pollTimer: number | undefined;
+
+    const renderWidget = () => {
+      if (cancelled || !turnstileContainerRef.current || !window.turnstile) return;
+      if (turnstileWidgetIdRef.current) return;
+
+      turnstileWidgetIdRef.current = window.turnstile.render(
+        turnstileContainerRef.current,
+        {
+          sitekey: TURNSTILE_SITE_KEY,
+          theme: 'light',
+          callback: (token: string) => {
+            setTurnstileToken(token);
+            setError((prev) =>
+              prev === 'Please complete the Cloudflare verification.' ? '' : prev
+            );
+          },
+          'expired-callback': () => setTurnstileToken(null),
+          'error-callback': () => setTurnstileToken(null),
+        }
+      );
+    };
+
+    if (window.turnstile) {
+      renderWidget();
+    } else {
+      pollTimer = window.setInterval(() => {
+        if (window.turnstile) {
+          window.clearInterval(pollTimer);
+          renderWidget();
+        }
+      }, 200);
+    }
+
+    return () => {
+      cancelled = true;
+      if (pollTimer) window.clearInterval(pollTimer);
+      if (turnstileWidgetIdRef.current && window.turnstile) {
+        window.turnstile.remove(turnstileWidgetIdRef.current);
+        turnstileWidgetIdRef.current = null;
+      }
+    };
+  }, [submitted]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -28,9 +100,46 @@ export const ContactSection: React.FC = () => {
       setError('Please enter a valid email address.');
       return;
     }
+    if (!turnstileToken) {
+      setError('Please complete the Cloudflare verification.');
+      return;
+    }
 
     setError('');
-    setSubmitted(true);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('https://formspree.io/f/meagwglq', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          service,
+          address: address.trim(),
+          'cf-turnstile-response': turnstileToken,
+        }),
+      });
+
+      if (!response.ok) {
+        const data = await response.json().catch(() => null);
+        const message =
+          data?.errors?.[0]?.message ||
+          'Something went wrong while sending your message. Please try again.';
+        setError(message);
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setError('Network error. Please check your connection and try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   // Pre-configured URLs for Sri Lanka and USA
@@ -176,7 +285,7 @@ export const ContactSection: React.FC = () => {
             </div>
 
             <a
-              href="mailto:contact@istrava.net"
+              href="mailto:info@istrava.net"
               className="mt-4 w-full py-2 px-3 rounded-xl text-xs font-semibold text-center bg-[#F8FAFF] text-[#233876] border border-[#E5E7EB] hover:border-[#233876] transition-colors"
             >
               Send an Email
@@ -326,6 +435,11 @@ export const ContactSection: React.FC = () => {
                       </div>
                     </div>
 
+                    {/* Cloudflare Turnstile Verification */}
+                    <div className="mt-4 flex justify-center">
+                      <div ref={turnstileContainerRef} />
+                    </div>
+
                     {error && (
                       <p role="alert" className="mt-2 text-xs font-medium text-[#F5A623]">
                         {error}
@@ -336,9 +450,10 @@ export const ContactSection: React.FC = () => {
                     <div className="mt-6 flex justify-center">
                       <button
                         type="submit"
-                        className="w-full sm:w-auto px-8 py-3 rounded-xl bg-[#F5A623] text-[#121E38] font-display font-semibold text-xs sm:text-sm transition-all duration-200 hover:bg-[#e59716] shadow-sm cursor-pointer text-center"
+                        disabled={isSubmitting || !turnstileToken}
+                        className="w-full sm:w-auto px-8 py-3 rounded-xl bg-[#F5A623] text-[#121E38] font-display font-semibold text-xs sm:text-sm transition-all duration-200 hover:bg-[#e59716] shadow-sm cursor-pointer text-center disabled:opacity-60 disabled:cursor-not-allowed"
                       >
-                        Book An Appointment
+                        {isSubmitting ? 'Sending...' : 'Book An Appointment'}
                       </button>
                     </div>
                   </form>

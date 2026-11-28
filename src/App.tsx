@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { ContactModal } from './components/ContactModal';
 import { ContactSection } from './components/ContactSection';
+import { CookieBanner } from './components/CookieBanner';
 import { DemoSection } from './components/DemoSection';
 import { FaqSection } from './components/FaqSection';
 import { FeaturesBento } from './components/FeaturesBento';
@@ -15,7 +16,9 @@ import { Hero } from './components/Hero';
 import { HowItWorks } from './components/HowItWorks';
 import { Navbar } from './components/Navbar';
 import { PricingSection } from './components/PricingSection';
+import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
 import { ResourceModal } from './components/ResourceModal';
+import { TermsConditionsPage } from './components/TermsConditionsPage';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { TeamSection } from './components/TeamSection';
 
@@ -31,6 +34,41 @@ export default function App() {
 
   const [resourceTopic, setResourceTopic] = useState<ResourceTopic | null>(null);
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
+  const [showPrivacyPolicy, setShowPrivacyPolicy] = useState(() =>
+    window.location.hash === '#privacy-policy'
+  );
+  const [showTermsConditions, setShowTermsConditions] = useState(() =>
+    window.location.hash === '#terms-and-conditions'
+  );
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash;
+      const isPrivacy = hash === '#privacy-policy';
+      const isTerms = hash === '#terms-and-conditions';
+      setShowPrivacyPolicy(isPrivacy);
+      setShowTermsConditions(isTerms);
+
+      if (isPrivacy || isTerms) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      if (hash && hash.startsWith('#')) {
+        const targetId = hash.slice(1);
+        window.setTimeout(() => {
+          const el = document.getElementById(targetId);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }, 60);
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
 
   useEffect(() => {
     const handleQuotaExceeded = () => {
@@ -69,42 +107,83 @@ export default function App() {
       )}
 
       {/* Navigation Bar */}
-      <Navbar onOpenModal={openModal} />
+      <Navbar
+        onOpenModal={openModal}
+        forceSolid={showPrivacyPolicy || showTermsConditions}
+      />
 
       <main>
-        {/* Hero Section */}
-        <Hero onOpenModal={openModal} />
+        {showPrivacyPolicy ? (
+          <PrivacyPolicyPage
+            onBack={() => {
+              window.location.hash = '#home';
+              setShowPrivacyPolicy(false);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        ) : showTermsConditions ? (
+          <TermsConditionsPage
+            onBack={() => {
+              window.location.hash = '#home';
+              setShowTermsConditions(false);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        ) : (
+          <>
+            {/* Hero Section */}
+            <Hero onOpenModal={openModal} />
 
-        {/* About Istrava */}
-        <AboutSection />
+            {/* About Istrava */}
+            <AboutSection />
 
-        {/* How It Works */}
-        <HowItWorks />
+            {/* How It Works */}
+            <HowItWorks />
 
-        {/* Platform Features (Bento Grid) */}
-        <FeaturesBento />
+            {/* Platform Features (Bento Grid) */}
+            <FeaturesBento />
 
-        {/* Interactive Demo Section */}
-        <DemoSection />
+            {/* Interactive Demo Section */}
+            <DemoSection />
 
-        {/* Pricing (Before Testimonials) */}
-        <PricingSection />
+            {/* Pricing (Before Testimonials) */}
+            <PricingSection />
 
-        {/* Testimonials / What Teams Can Expect */}
-        <TestimonialsSection />
+            {/* Testimonials / What Teams Can Expect */}
+            <TestimonialsSection />
 
-        {/* Leadership & QA Experts Team */}
-        <TeamSection />
+            {/* Leadership & QA Experts Team */}
+            <TeamSection />
 
-        {/* Frequently Asked Questions */}
-        <FaqSection />
+            {/* Frequently Asked Questions */}
+            <FaqSection />
 
-        {/* Contact & Interactive Map Section */}
-        <ContactSection />
+            {/* Contact & Interactive Map Section */}
+            <ContactSection />
+          </>
+        )}
       </main>
 
       {/* Footer */}
-      <Footer onOpenResource={(topic) => setResourceTopic(topic)} />
+      <Footer
+        onOpenResource={(topic) => {
+          if (topic === 'privacy') {
+            window.location.hash = '#privacy-policy';
+            setShowPrivacyPolicy(true);
+            setShowTermsConditions(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+          if (topic === 'terms') {
+            window.location.hash = '#terms-and-conditions';
+            setShowTermsConditions(true);
+            setShowPrivacyPolicy(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+          setResourceTopic(topic);
+        }}
+      />
 
       {/* Interactive Modals */}
       <ContactModal
@@ -118,6 +197,9 @@ export default function App() {
         topic={resourceTopic}
         onClose={() => setResourceTopic(null)}
       />
+
+      {/* Global Cookie Consent Banner */}
+      <CookieBanner />
     </div>
   );
 }

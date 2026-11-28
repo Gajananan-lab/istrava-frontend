@@ -14,6 +14,8 @@ interface PlanData {
   period?: string;
   description: string;
   ctaText: string;
+  ctaHref: string;
+  openInNewTab?: boolean;
   isPopular?: boolean;
   features: PlanFeature[];
 }
@@ -26,6 +28,8 @@ const PLANS: PlanData[] = [
     period: '/user /mo',
     description: 'Get your testing activities organized with the essential tools your team needs to manage projects, maintain test cases, and keep track of reported defects.',
     ctaText: 'Start with Starter',
+    ctaHref: 'https://buy.stripe.com/test_7sY28t64J3qI7I939WcbC00',
+    openInNewTab: true,
     features: [
       { text: 'Manage testing projects and test cases', included: true },
       { text: 'Organize test suites and execution records', included: true },
@@ -44,6 +48,8 @@ const PLANS: PlanData[] = [
     period: '/user /mo',
     description: 'Take your QA operations further with expanded testing management, detailed execution history, and reporting capabilities designed to support growing development teams.',
     ctaText: 'Scale Your QA Operations',
+    ctaHref: 'https://buy.stripe.com/test_28EeVf50F3qIfaBcKwcbC01',
+    openInNewTab: true,
     isPopular: true,
     features: [
       { text: 'Manage unlimited testing projects and suites', included: true },
@@ -62,6 +68,7 @@ const PLANS: PlanData[] = [
     price: 'Custom Pricing',
     description: 'Manage complex testing environments with an approach tailored to your organization\'s structure, security requirements, and operational needs. Get the flexibility to align QA management with your wider business processes.',
     ctaText: 'Discuss Your Requirements',
+    ctaHref: '#contact',
     features: [
       { text: 'Configure QA architecture around your workflows', included: true },
       { text: 'Coordinate multiple teams with role-based access controls', included: true },
@@ -167,9 +174,12 @@ export const PricingSection: React.FC = () => {
                     ))}
                   </ul>
 
-                  {/* CTA Button placed after the features - scrolls to contact section */}
+                  {/* CTA Button placed after the features */}
                   <a
-                    href="#contact"
+                    href={plan.ctaHref}
+                    {...(plan.openInNewTab
+                      ? { target: '_blank', rel: 'noopener noreferrer' }
+                      : {})}
                     className="mt-8 w-full flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer shadow-xs bg-[#233876] text-white hover:bg-[#192750]"
                   >
                     <span>{plan.ctaText}</span>
