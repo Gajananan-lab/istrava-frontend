@@ -86,7 +86,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
           className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#233876] transition-transform duration-150 hover:opacity-90"
           aria-label="Istrava home"
         >
-          <IstravaLogo />
+          <IstravaLogo inverted={false} />
         </a>
 
         {/* Right: Navigation Links + CTA Button */}
@@ -140,7 +140,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
                 : 'bg-[#F5A623] text-[#121E38] hover:bg-[#E59716] focus-visible:outline-[#F5A623]'
             }`}
           >
-            IstraIQ
+            ISTEXA
           </button>
         </div>
 
@@ -195,7 +195,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
                 }}
                 className="w-full rounded-xl bg-[#233876] py-2.5 text-center text-sm font-bold text-white shadow-xs"
               >
-                IstraIQ
+                ISTEXA
               </button>
             </div>
           </nav>

@@ -1,19 +1,11 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import {
-  FolderKanban,
-  ClipboardList,
-  Layers,
-  PlayCircle,
-  Bug,
-  ChartNoAxesCombined,
-} from 'lucide-react';
 
 interface FeatureCardItem {
   id: string;
   title: string;
   description: string;
-  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+  iconSrc: string;
   themeColor: 'navy' | 'yellow';
 }
 
@@ -21,43 +13,43 @@ const FEATURES_LIST: FeatureCardItem[] = [
   {
     id: 'project-management',
     title: 'Testing Project Management',
-    description: 'Create and organize testing projects, assign QA engineers across releases, and track end-to-end milestone readiness.',
-    icon: FolderKanban,
+    description: 'Have a clear picture of every testing project you\'re working on. Create projects, add the details your team needs, assign responsibilities, and follow progress as testing moves forward. You can easily check what\'s been completed and where your team needs to focus next.',
+    iconSrc: '/Testing Project Management.svg',
     themeColor: 'navy',
   },
   {
     id: 'test-case-management',
     title: 'Test Case Management',
-    description: 'Create structured test cases with clear objectives, expected outcomes, and tagged metadata to locate coverage gaps fast.',
-    icon: ClipboardList,
+    description: 'Make it easier for your team to know what needs to be tested and how. Create test cases, add step-by-step instructions, record expected results, and organize them into relevant categories. Everyone can refer to the same testing information instead of having to search through separate documents.',
+    iconSrc: '/Test Case Management.svg',
     themeColor: 'yellow',
   },
   {
     id: 'test-suite-management',
     title: 'Test Suite Management',
-    description: 'Group related test cases into organized suites for every release cycle and monitor suite execution readiness before production.',
-    icon: Layers,
+    description: 'Keep related test cases together so they\'re easier to manage and review. Create test suites for your projects, group relevant testing scenarios, and check their current status whenever you need to. This helps your team stay organized and makes it easier to see which testing activities are still pending.',
+    iconSrc: '/Test Suite Management.svg',
     themeColor: 'yellow',
   },
   {
     id: 'test-execution-tracking',
     title: 'Test Execution Tracking',
     description: 'Record test execution sessions in real time, record passed and blocked runs, and keep a reliable execution audit log.',
-    icon: PlayCircle,
+    iconSrc: '/Test Execution Tracking.svg',
     themeColor: 'navy',
   },
   {
     id: 'defect-bug-management',
     title: 'Defect & Bug Management',
     description: 'Capture software defects directly from execution runs with severity tagging, trace bugs, and verify resolution closures.',
-    icon: Bug,
+    iconSrc: '/Defect & Bug Management.svg',
     themeColor: 'navy',
   },
   {
     id: 'qa-reporting-analytics',
     title: 'QA Reporting & Analytics',
     description: 'Track testing completion rates, visualize defect distribution metrics across releases, and ship with measurable quality confidence.',
-    icon: ChartNoAxesCombined,
+    iconSrc: '/QA Reporting & Analytics.svg',
     themeColor: 'yellow',
   },
 ];
@@ -72,20 +64,19 @@ export const FeaturesBento: React.FC = () => {
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
           <div className="mb-2 text-xs sm:text-sm font-semibold tracking-wider text-[#F5A623] uppercase">
-            Platform Capabilities
+            Where Every Test Finds Its Purpose
           </div>
           <h2 className="font-display font-medium text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#121E38] leading-[1.12]">
-            Everything Your QA Needs
+            Your Testing Work, All in One Place
           </h2>
           <p className="mt-3.5 text-sm sm:text-base leading-relaxed text-[#5D6A85] max-w-2xl mx-auto">
-            Manage every stage of your software testing lifecycle through one organized, high-efficiency platform.
+            Keeping software testing organized takes time, especially when your team is handling multiple projects, test cases, and reported issues. Istrava brings these activities together in one workspace, making it easier for you to keep track of your work, find the information you need, and understand what still needs attention.
           </p>
         </div>
 
         {/* Features Grid Matching User Reference Image */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 sm:gap-y-14 pt-4">
           {FEATURES_LIST.map((item, idx) => {
-            const Icon = item.icon;
             const isNavy = item.themeColor === 'navy';
 
             return (
@@ -104,11 +95,15 @@ export const FeaturesBento: React.FC = () => {
               >
                 {/* Overhanging Top Floating Circular Badge */}
                 <div
-                  className={`absolute -top-10 left-1/2 -translate-x-1/2 flex h-20 w-20 items-center justify-center rounded-full text-white shadow-md transition-transform duration-200 group-hover:scale-105 ${
+                  className={`absolute -top-10 left-1/2 -translate-x-1/2 flex h-20 w-20 items-center justify-center rounded-full text-white shadow-md transition-transform duration-200 group-hover:scale-105 p-2 ${
                     isNavy ? 'bg-[#233876]' : 'bg-[#F5A623]'
                   }`}
                 >
-                  <Icon className="h-10 w-10 sm:h-11 sm:w-11 stroke-[2.2]" />
+                  <img
+                    src={item.iconSrc}
+                    alt={item.title}
+                    className="h-14 w-14 sm:h-15 sm:w-15 object-contain"
+                  />
                 </div>
 
                 {/* Card Title */}

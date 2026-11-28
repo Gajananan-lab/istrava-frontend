@@ -24,17 +24,17 @@ const PLANS: PlanData[] = [
     name: 'Starter',
     price: '$29',
     period: '/user /mo',
-    description: 'A solid starting point for agile teams looking to organize test cases & QA runs.',
+    description: 'Get your testing activities organized with the essential tools your team needs to manage projects, maintain test cases, and keep track of reported defects.',
     ctaText: 'Start with Starter',
     features: [
-      { text: 'Testing project & test case management', included: true },
-      { text: 'Structured test suites & runs', included: true },
-      { text: 'Core defect tracking & logs', included: true },
-      { text: 'Standard email support', included: true },
-      { text: 'Custom QA automation webhooks', included: false },
-      { text: 'Advanced cross-project analytics', included: false },
-      { text: 'Dedicated QA consultant', included: false },
-      { text: 'Custom enterprise SLA', included: false },
+      { text: 'Manage testing projects and test cases', included: true },
+      { text: 'Organize test suites and execution records', included: true },
+      { text: 'Maintain defect reports and testing logs', included: true },
+      { text: 'Access standard email support', included: true },
+      { text: 'Configure custom QA automation webhooks', included: true },
+      { text: 'Explore advanced cross-project analytics', included: true },
+      { text: 'Access dedicated QA consulting', included: true },
+      { text: 'Define custom enterprise service agreements', included: true },
     ],
   },
   {
@@ -42,35 +42,35 @@ const PLANS: PlanData[] = [
     name: 'Growth',
     price: '$79',
     period: '/user /mo',
-    description: 'Designed for scaling teams ready to streamline releases with full QA visibility.',
-    ctaText: 'Scale my QA',
+    description: 'Take your QA operations further with expanded testing management, detailed execution history, and reporting capabilities designed to support growing development teams.',
+    ctaText: 'Scale Your QA Operations',
     isPopular: true,
     features: [
-      { text: 'Unlimited testing projects & suites', included: true },
-      { text: 'Full execution history & real-time tracking', included: true },
-      { text: 'Advanced defect triage & resolutions', included: true },
-      { text: 'Interactive QA reporting & metrics', included: true },
-      { text: 'Team onboarding & training session', included: true },
-      { text: 'Priority email & chat support', included: true },
-      { text: 'Custom-trained QA models', included: false },
-      { text: 'Dedicated QA account manager', included: false },
+      { text: 'Manage unlimited testing projects and suites', included: true },
+      { text: 'Review complete test execution history', included: true },
+      { text: 'Track testing activities and execution statuses', included: true },
+      { text: 'Organize defect triage and resolution workflows', included: true },
+      { text: 'Explore interactive QA reports and performance metrics', included: true },
+      { text: 'Get support with team onboarding and training', included: true },
+      { text: 'Receive priority email and chat support', included: true },
+      { text: 'Access custom-trained QA models', included: true },
     ],
   },
   {
     id: 'enterprise',
     name: 'Enterprise',
-    price: 'Custom',
-    description: 'For complex multi-team systems, enterprise workflows and long-term QA governance.',
-    ctaText: 'Personal consultation',
+    price: 'Custom Pricing',
+    description: 'Manage complex testing environments with an approach tailored to your organization\'s structure, security requirements, and operational needs. Get the flexibility to align QA management with your wider business processes.',
+    ctaText: 'Discuss Your Requirements',
     features: [
-      { text: 'Custom QA architecture & workspace design', included: true },
-      { text: 'Multi-team organization & RBAC guards', included: true },
-      { text: 'Advanced defect forecasting & analytics', included: true },
-      { text: 'Dedicated QA consultant & architect', included: true },
-      { text: 'Priority 24/7 support & tailored SLA', included: true },
-      { text: 'Flexible scope of work & custom integrations', included: true },
-      { text: 'Enterprise compliance & data privacy controls', included: true },
-      { text: 'Custom billing & invoicing terms', included: true },
+      { text: 'Configure QA architecture around your workflows', included: true },
+      { text: 'Coordinate multiple teams with role-based access controls', included: true },
+      { text: 'Gain access to advanced defect analytics and forecasting', included: true },
+      { text: 'Work with dedicated QA consultants and architects', included: true },
+      { text: 'Receive priority support and tailored service agreements', included: true },
+      { text: 'Discuss custom integrations and project requirements', included: true },
+      { text: 'Establish enterprise data privacy and compliance controls', included: true },
+      { text: 'Arrange flexible billing and invoicing options', included: true },
     ],
   },
 ];
@@ -80,7 +80,7 @@ export const PricingSection: React.FC = () => {
 
   return (
     <section id="pricing" className="bg-[#F8FAFF] py-10 sm:py-12 lg:py-14">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
@@ -88,15 +88,15 @@ export const PricingSection: React.FC = () => {
             Pricing Plans
           </div>
           <h2 className="font-display font-medium text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#121E38] leading-[1.12]">
-            Simple Plans. Flexible Growth.
+            Flexible Plans Smarter QA Growth
           </h2>
           <p className="mt-3.5 text-sm sm:text-base leading-relaxed text-[#5D6A85] max-w-2xl mx-auto">
-            Choose the right tier to organize your testing lifecycle and scale release confidence.
+           Choose flexible QA plans that fit your team's needs and support growth.
           </p>
         </div>
 
         {/* 3 Pricing Cards Grid */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8 items-stretch max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-7 items-stretch w-full max-w-7xl mx-auto">
           {PLANS.map((plan, index) => {
             const isHighlighted = Boolean(plan.isPopular);
             const isEnterprise = plan.id === 'enterprise';

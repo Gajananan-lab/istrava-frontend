@@ -17,6 +17,7 @@ import { Navbar } from './components/Navbar';
 import { PricingSection } from './components/PricingSection';
 import { ResourceModal } from './components/ResourceModal';
 import { TestimonialsSection } from './components/TestimonialsSection';
+import { TeamSection } from './components/TeamSection';
 
 export default function App() {
   const [modalState, setModalState] = useState<{
@@ -91,6 +92,9 @@ export default function App() {
 
         {/* Testimonials / What Teams Can Expect */}
         <TestimonialsSection />
+
+        {/* Leadership & QA Experts Team */}
+        <TeamSection />
 
         {/* Frequently Asked Questions */}
         <FaqSection />

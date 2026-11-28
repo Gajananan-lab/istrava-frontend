@@ -1,39 +1,33 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import {
-  FolderKanban,
-  FileSpreadsheet,
-  PlayCircle,
-  Award,
-} from 'lucide-react';
 
 const HOW_IT_WORKS_STEPS = [
   {
     stepNumber: '01',
     title: 'Consultation & Planning',
     description: 'Set up dedicated testing projects, define quality objectives, and map out requirements for your upcoming release cycle.',
-    icon: FolderKanban,
+    iconSrc: '/Consultation & Planning.svg',
     isDarkNavy: false,
   },
   {
     stepNumber: '02',
     title: 'Detailed Test Suites',
     description: 'Author structured test cases, organize comprehensive test suites, and outline expected outcomes for full coverage.',
-    icon: FileSpreadsheet,
+    iconSrc: '/Detailed Test Suites.svg',
     isDarkNavy: true, // highlighted dark navy circle from reference
   },
   {
     stepNumber: '03',
     title: 'Execution & QA Tracking',
     description: 'Execute planned test runs, log pass/fail status in real-time, coordinate team members, and flag bugs as they emerge.',
-    icon: PlayCircle,
+    iconSrc: '/Execution & QA Tracking.svg',
     isDarkNavy: false,
   },
   {
     stepNumber: '04',
     title: 'Completion & Insights',
     description: 'Review defect resolutions, verify sign-off readiness, and generate actionable QA reports with measurable confidence.',
-    icon: Award,
+    iconSrc: '/Completion & Insights.svg',
     isDarkNavy: false,
   },
 ];
@@ -51,18 +45,16 @@ export const HowItWorks: React.FC = () => {
             How It Works
           </div>
           <h2 className="font-display font-medium text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#121E38] leading-[1.12]">
-            Test Planning to Release
+            From Your First Test to the Final Review
           </h2>
           <p className="mt-3.5 text-sm sm:text-base leading-relaxed text-[#5D6A85] max-w-2xl mx-auto">
-            A structured four-step quality assurance workflow keeping your teams in complete sync.
+            Managing software testing involves many small tasks, and keeping track of all of them isn't always easy. With Istrava, you can bring your testing activities together, from setting up projects and preparing test cases to recording results and following up on defects. Everything stays organized in one place, so you can see what's been completed, what needs attention, and how your team is progressing.
           </p>
         </div>
 
         {/* 4 Circular Steps Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 items-stretch justify-items-center">
           {HOW_IT_WORKS_STEPS.map((step, idx) => {
-            const Icon = step.icon;
-
             return (
               <motion.div
                 key={step.stepNumber}
@@ -87,11 +79,15 @@ export const HowItWorks: React.FC = () => {
 
                 {/* Center Icon - Increased size */}
                 <div
-                  className={`mb-3.5 flex items-center justify-center transition-transform duration-200 group-hover:scale-110 ${
+                  className={`mb-3.5 flex items-center justify-center h-16 w-16 sm:h-20 sm:w-20 transition-transform duration-200 group-hover:scale-110 ${
                     step.isDarkNavy ? 'text-[#F5A623]' : 'text-[#233876]'
                   }`}
                 >
-                  <Icon className="h-11 w-11 sm:h-12 sm:w-12 stroke-[1.9]" />
+                  <img
+                    src={step.iconSrc}
+                    alt={step.title}
+                    className="h-full w-full object-contain pointer-events-none"
+                  />
                 </div>
 
                 {/* Step Title */}

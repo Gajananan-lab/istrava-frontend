@@ -44,13 +44,13 @@ export const ContactSection: React.FC = () => {
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
           <div className="mb-2 text-xs sm:text-sm font-semibold tracking-wider text-[#F5A623] uppercase">
-            Get In Touch
+            Let's Connect Beyond Testing
           </div>
           <h2 className="font-display font-medium text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#121E38] leading-[1.12]">
-            Contact Us & Book Appointment
+            Let's Talk About Better Software Quality
           </h2>
           <p className="mt-3.5 text-sm sm:text-base leading-relaxed text-[#5D6A85] max-w-2xl mx-auto">
-            Connect directly with our engineering hubs in Sri Lanka and the United States.
+            Have questions about managing your QA operations, exploring Istrava's capabilities, or finding the right solution for your team? We're here to understand your requirements, discuss your goals, and help you explore how Istrava can support your software testing workflows.
           </p>
         </div>
 
