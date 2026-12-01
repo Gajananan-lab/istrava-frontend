@@ -3,8 +3,8 @@ import { Menu, X } from 'lucide-react';
 import { IstravaLogo } from './IstravaLogo';
 
 interface NavbarProps {
-  onOpenModal: (mode: 'get-started' | 'contact', plan?: string) => void;
   forceSolid?: boolean;
+  productPage?: boolean;
 }
 
 const HEADER_NAV_ITEMS = [
@@ -15,11 +15,19 @@ const HEADER_NAV_ITEMS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenModal, forceSolid = false }) => {
+export const Navbar: React.FC<NavbarProps> = ({ forceSolid = false, productPage = false }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>('home');
-  const showSolidHeader = forceSolid || isScrolled;
+  const [activeSection, setActiveSection] = useState<string>(productPage ? 'product-overview' : 'home');
+  const showSolidHeader = productPage || forceSolid || isScrolled;
+  const navItems = productPage
+    ? [
+        { label: 'Overview', href: '#product-overview' },
+        { label: 'How it works', href: '#product-workflow' },
+        { label: 'Roadmap', href: '#product-roadmap' },
+        { label: 'Technology', href: '#product-technology' },
+      ]
+    : HEADER_NAV_ITEMS;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -27,13 +35,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal, forceSolid = false 
       setIsScrolled(window.scrollY > 20);
 
       // Section bounds detection: only mark a link active if the user is actually inside that section's boundary
-      const sections = [
-        { id: 'home', navId: 'home' },
-        { id: 'about', navId: 'about' },
-        { id: 'features', navId: 'features' },
-        { id: 'pricing', navId: 'pricing' },
-        { id: 'contact', navId: 'contact' },
-      ];
+      const sections = productPage
+        ? [
+            { id: 'product-overview', navId: 'product-overview' },
+            { id: 'product-workflow', navId: 'product-workflow' },
+            { id: 'product-roadmap', navId: 'product-roadmap' },
+            { id: 'product-technology', navId: 'product-technology' },
+          ]
+        : [
+            { id: 'home', navId: 'home' },
+            { id: 'about', navId: 'about' },
+            { id: 'features', navId: 'features' },
+            { id: 'pricing', navId: 'pricing' },
+            { id: 'contact', navId: 'contact' },
+          ];
 
       const headerOffset = 100;
       const currentScroll = window.scrollY + headerOffset;
@@ -43,7 +58,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal, forceSolid = false 
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 60
       ) {
-        setActiveSection('contact');
+        setActiveSection(productPage ? 'product-technology' : 'contact');
         return;
       }
 
@@ -67,7 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal, forceSolid = false 
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [productPage]);
 
   const handleLinkClick = () => {
     setMobileOpen(false);
@@ -84,7 +99,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal, forceSolid = false 
       <div className="mx-auto flex h-13 sm:h-14 lg:h-15 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8 xl:px-10">
         {/* Left: Brand / Logo */}
         <a
-          href="#home"
+          href={productPage ? '/' : '#home'}
           className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#233876] transition-transform duration-150 hover:opacity-90"
           aria-label="Istrava home"
         >
@@ -97,7 +112,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal, forceSolid = false 
             aria-label="Primary navigation"
             className="flex items-center gap-6 xl:gap-8"
           >
-            {HEADER_NAV_ITEMS.map((item) => {
+            {navItems.map((item) => {
               const targetId = item.href.replace('#', '');
               const isActive = activeSection === targetId;
 
@@ -134,7 +149,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal, forceSolid = false 
           </nav>
 
           <a
-            href="#contact"
+            href="/product"
             onClick={handleLinkClick}
             className={`cursor-pointer rounded-full px-5 py-2 text-sm font-bold transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 whitespace-nowrap shrink-0 ${
               showSolidHeader
@@ -166,7 +181,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal, forceSolid = false 
           className="border-b border-[#E5E7EB] bg-white px-4 py-5 shadow-lg lg:hidden"
         >
           <nav className="flex flex-col space-y-3">
-            {HEADER_NAV_ITEMS.map((item) => {
+            {navItems.map((item) => {
               const targetId = item.href.replace('#', '');
               const isActive = activeSection === targetId;
 
@@ -189,16 +204,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal, forceSolid = false 
               );
             })}
             <div className="pt-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onOpenModal('get-started');
-                }}
-                className="w-full rounded-xl bg-[#233876] py-2.5 text-center text-sm font-bold text-white shadow-xs"
+              <a
+                href="/product"
+                onClick={handleLinkClick}
+                className="block w-full rounded-xl bg-[#233876] py-2.5 text-center text-sm font-bold text-white shadow-xs"
               >
                 ISTEXA
-              </button>
+              </a>
             </div>
           </nav>
         </div>

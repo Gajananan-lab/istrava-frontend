@@ -1,11 +1,7 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 
-interface HeroProps {
-  onOpenModal: (mode: 'get-started' | 'contact', plan?: string) => void;
-}
-
-export const Hero: React.FC<HeroProps> = ({ onOpenModal }) => {
+export const Hero: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
 
   return (
@@ -87,7 +83,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenModal }) => {
               {/* Primary Call to Action: Clean Rounded Buttons without glow/heavy shadow */}
               <div className="flex flex-wrap items-center gap-4 sm:gap-5">
                 <a
-                  href="#contact"
+                  href="/product"
                   className="cursor-pointer inline-flex items-center justify-center rounded-full bg-[#233876] px-7 sm:px-8 py-2.5 sm:py-3 text-sm sm:text-base font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1A2B5E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#233876] active:translate-y-0 shrink-0"
                 >
                   Explore the Platform
