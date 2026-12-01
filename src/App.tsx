@@ -21,8 +21,10 @@ import { ResourceModal } from './components/ResourceModal';
 import { TermsConditionsPage } from './components/TermsConditionsPage';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { TeamSection } from './components/TeamSection';
+import { ISTEXAProductPage } from './components/ISTEXAProductPage';
 
 export default function App() {
+  const isProductPage = window.location.pathname.replace(/\/$/, '') === '/product';
   const [modalState, setModalState] = useState<{
     isOpen: boolean;
     mode: 'get-started' | 'contact';
@@ -107,13 +109,12 @@ export default function App() {
       )}
 
       {/* Navigation Bar */}
-      <Navbar
-        onOpenModal={openModal}
-        forceSolid={showPrivacyPolicy || showTermsConditions}
-      />
+      <Navbar forceSolid={showPrivacyPolicy || showTermsConditions} productPage={isProductPage} />
 
       <main>
-        {showPrivacyPolicy ? (
+        {isProductPage ? (
+          <ISTEXAProductPage />
+        ) : showPrivacyPolicy ? (
           <PrivacyPolicyPage
             onBack={() => {
               window.location.hash = '#home';
@@ -132,7 +133,7 @@ export default function App() {
         ) : (
           <>
             {/* Hero Section */}
-            <Hero onOpenModal={openModal} />
+            <Hero />
 
             {/* About Istrava */}
             <AboutSection />
@@ -166,6 +167,7 @@ export default function App() {
 
       {/* Footer */}
       <Footer
+        productPage={isProductPage}
         onOpenResource={(topic) => {
           if (topic === 'privacy') {
             window.location.hash = '#privacy-policy';

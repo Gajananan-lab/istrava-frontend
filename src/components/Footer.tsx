@@ -5,9 +5,10 @@ export type ResourceTopic = 'privacy' | 'terms' | 'documentation';
 
 interface FooterProps {
   onOpenResource: (topic: ResourceTopic) => void;
+  productPage?: boolean;
 }
 
-const FOOTER_NAV = [
+const HOME_FOOTER_NAV = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Features', href: '#features' },
@@ -16,7 +17,15 @@ const FOOTER_NAV = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export const Footer: React.FC<FooterProps> = ({ onOpenResource }) => {
+const PRODUCT_FOOTER_NAV = [
+  { label: 'Overview', href: '#product-overview' },
+  { label: 'How it works', href: '#product-workflow' },
+  { label: 'Roadmap', href: '#product-roadmap' },
+  { label: 'Technology', href: '#product-technology' },
+];
+
+export const Footer: React.FC<FooterProps> = ({ onOpenResource, productPage = false }) => {
+  const footerNav = productPage ? PRODUCT_FOOTER_NAV : HOME_FOOTER_NAV;
   return (
     <footer className="bg-white text-[#121E38] border-t border-[#E5E7EB]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
@@ -27,7 +36,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResource }) => {
           {/* Brand Info */}
           <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
             <a
-              href="#home"
+              href={productPage ? '/' : '#home'}
               className="inline-block transition-opacity hover:opacity-90"
               aria-label="Istrava home"
             >
@@ -155,7 +164,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResource }) => {
         {/* Compact Navigation Links Row */}
         <div className="flex flex-wrap items-center justify-center lg:justify-between gap-y-3 gap-x-6 py-6 text-xs sm:text-sm text-[#5D6A85]">
           <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            {FOOTER_NAV.map((link) => (
+            {footerNav.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
